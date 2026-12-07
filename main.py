@@ -15,12 +15,20 @@ ENTRY = (
     "accepted its updated terms of service."
 )
 
+# The competition gates entry.txt at 1-120 characters (line + newline).
+MAX_CHARS = 120
+
 
 def main() -> None:
+    line = ENTRY.strip()
+    if not 1 <= len(line) + 1 <= MAX_CHARS:
+        raise ValueError(
+            f"entry is {len(line) + 1} chars with newline, gate allows 1-{MAX_CHARS}"
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+        f.write(line + "\n")
 
 
 if __name__ == "__main__":
