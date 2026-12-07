@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""One Line Only: The Late-for-Work Excuse Contest — make.fun entry.
+
+Writes a single funny sentence to /output/entry.txt: the excuse for
+being late to work. The line is spoken at the office door: the smart
+fridge held breakfast hostage until its updated terms of service were
+accepted — fresh, specific, and one absurd step further than traffic
+or an alarm clock.
+"""
+
+import os
+
+ENTRY = (
+    "Sorry I'm late - my smart fridge held breakfast hostage until I "
+    "accepted its updated terms of service."
+)
+
+
+def main() -> None:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(ENTRY + "\n")
+
+
+if __name__ == "__main__":
+    main()
